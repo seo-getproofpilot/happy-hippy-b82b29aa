@@ -10,12 +10,13 @@
 <link rel="icon" href="assets/img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Jost:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=4">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="star" viewBox="-50 -50 100 100"><path d="M0-46 L7-17 L32-32 L17-7 L46 0 L17 7 L32 32 L7 17 L0 46 L-7 17 L-32 32 L-17 7 L-46 0 L-17-7 L-32-32 L-7-17Z"/></symbol>
+    <symbol id="star" viewBox="-50 -50 100 100"><g fill="#fff" stroke="currentColor" stroke-width="3"><ellipse rx="11" ry="24" transform="translate(0 -24)"/><ellipse rx="11" ry="24" transform="rotate(45) translate(0 -24)"/><ellipse rx="11" ry="24" transform="rotate(90) translate(0 -24)"/><ellipse rx="11" ry="24" transform="rotate(135) translate(0 -24)"/><ellipse rx="11" ry="24" transform="rotate(180) translate(0 -24)"/><ellipse rx="11" ry="24" transform="rotate(225) translate(0 -24)"/><ellipse rx="11" ry="24" transform="rotate(270) translate(0 -24)"/><ellipse rx="11" ry="24" transform="rotate(315) translate(0 -24)"/></g><circle r="13" fill="#f2b33d" stroke="currentColor" stroke-width="3"/></symbol>
+    <symbol id="vee" viewBox="0 0 1440 100" preserveAspectRatio="none"><path class="vee__fill" d="M0 0 H1440 V18 C1010 18 820 30 720 92 C620 30 430 18 0 18 Z"/><path class="vee__trim" d="M0 30 C430 30 620 42 720 104 C820 42 1010 30 1440 30" fill="none"/></symbol>
   </defs>
 </svg>
 
@@ -28,7 +29,7 @@
     <a href="#events">Events</a>
     <a href="#faq">FAQ</a>
   </nav>
-  <a class="btn btn--sun nav__cta" href="#book">Book the bus</a>
+  <a class="btn btn--bus nav__cta" href="#book">Book the bus</a>
 </header>
 
 <main>
@@ -39,12 +40,12 @@
   <div class="hero__shade" aria-hidden="true"></div>
   <div class="wrap hero__in">
     <img class="hero__logo" src="assets/img/logo-512.png" alt="Happy Hippy Photo Bus" width="220" height="220">
-    <p class="hero__kick">Vintage VW photo booth bus · Phoenix and the Valley</p>
-    <h1 id="h1">The photo booth your guests <em>pile into</em></h1>
-    <p class="hero__lede">A 1978 Volkswagen, styled for your party, with unlimited photo sessions, printed strips, props and an attendant who runs it all. Booking Friday, Saturday and Sunday events.</p>
+    <p class="hero__kick">1978 VW photo booth bus · Phoenix and the Valley</p>
+    <h1 id="h1">Peace, love and a <em>photo bus</em> at your party</h1>
+    <p class="hero__lede">Your guests pile into a blue and white 1978 Volkswagen, grab a prop, squeeze in close and walk away with a printed strip. Unlimited sessions, a styled setup and Danielle running the whole thing. Weekends only.</p>
     <div class="hero__btns">
-      <a class="btn btn--sun" href="#book">Book the bus</a>
-      <a class="btn btn--glass" href="#packages">See packages and prices</a>
+      <a class="btn btn--bus" href="#book">Book the bus</a>
+      <a class="btn btn--glass" href="#packages">See the packages</a>
     </div>
   </div>
 </section>
@@ -55,7 +56,7 @@
     <label class="fld"><span>Package</span><select id="hPkg"></select></label>
     <label class="fld"><span>Event date</span><input type="date" id="hDate"></label>
     <div class="qbar__sum"><span>Total</span><b id="hTotal">$0</b><small><span id="hRet">$0</span> retainer after Danielle confirms</small></div>
-    <button class="btn btn--sun" type="submit">See open times</button>
+    <button class="btn btn--bus" type="button" id="hGo">See open times</button>
     <p class="fld__msg" id="hDateMsg" role="status"></p>
   </form>
 </div>
@@ -64,17 +65,17 @@
 <section class="night" id="night" aria-labelledby="nightH">
   <div class="wrap">
     <div class="head">
-      <h2 id="nightH">Here is how a night in the bus goes</h2>
-      <p>No buttons to explain and nothing for you to manage. Danielle parks, sets up and runs the bus, and your guests take it from there.</p>
+      <h2 id="nightH">How a night on the bus rolls</h2>
+      <p>Nothing to explain and nothing for you to manage. Danielle parks the bus, sets the scene and keeps the line moving. Your guests just show up and get a little silly.</p>
     </div>
     <ol class="steps4">
-      <li><figure><img src="assets/img/p-booth-family.jpg" alt="A family squeezed together laughing in a photo booth" loading="lazy"></figure><span class="n">1</span><h3>Pile in</h3><p>Grab your people, climb into a real 1978 VW and squeeze in close.</p></li>
-      <li><figure><img src="assets/img/p-pose.jpg" alt="A man holding a paper mustache prop in front of a gold tinsel backdrop" loading="lazy"></figure><span class="n">2</span><h3>Strike a pose</h3><p>Hats, glasses, signs and boas, picked to match your party.</p></li>
-      <li><figure><img src="assets/img/p-props-sign.jpg" alt="A photo booth sign with props in a bucket" loading="lazy"></figure><span class="n">3</span><h3>Prints in hand</h3><p>Strips print on the spot with your names and date on every one.</p></li>
-      <li><figure><img src="assets/img/p-dance.jpg" alt="Guests dancing at an outdoor wedding reception under string lights" loading="lazy"></figure><span class="n">4</span><h3>Back to the party</h3><p>Every shot lands in a digital gallery you can share after the night.</p></li>
+      <li><figure><img src="assets/img/p-booth-family.jpg" alt="A family squeezed together laughing in a photo booth" loading="lazy"><figcaption>the gang's all here</figcaption></figure><span class="n">1</span><h3>Pile in</h3><p>Round up your people, climb aboard the bus and get cozy.</p></li>
+      <li><figure><img src="assets/img/p-pose.jpg" alt="A man holding a paper mustache prop in front of a gold tinsel backdrop" loading="lazy"><figcaption>stache on</figcaption></figure><span class="n">2</span><h3>Strike a pose</h3><p>Flower crowns, round sunglasses, signs and boas, picked for your party.</p></li>
+      <li><figure><img src="assets/img/p-props-sign.jpg" alt="A photo booth sign with props in a bucket" loading="lazy"><figcaption>keepers</figcaption></figure><span class="n">3</span><h3>Prints in your hand</h3><p>Strips print right there with your names and date on every one.</p></li>
+      <li><figure><img src="assets/img/p-dance.jpg" alt="Guests dancing at an outdoor wedding reception under string lights" loading="lazy"><figcaption>and they're off</figcaption></figure><span class="n">4</span><h3>Back to the dance floor</h3><p>Every shot lands in a digital gallery you can share the next morning.</p></li>
     </ol>
     <div class="incl">
-      <h3>Every package comes with</h3>
+      <h3>Every ride comes with</h3>
       <ul class="ticks">
         <li>The 1978 VW photo bus</li><li>Unlimited photo sessions</li><li>Printed photo strips</li>
         <li>A strip designed for your event</li><li>Themed props</li><li>A digital gallery</li>
@@ -88,8 +89,8 @@
 <section class="pk" id="packages" aria-labelledby="pkH">
   <div class="wrap">
     <div class="head">
-      <h2 id="pkH">Three packages, priced right on the page</h2>
-      <p>Pick the hours that fit your party. Everything above is in all three, and the price you see is the price you pay inside our 25-mile radius. Saturday evenings start at three hours.</p>
+      <h2 id="pkH">Three ways to ride, priced right here</h2>
+      <p>No calling for a quote. Pick the hours that fit your party, and the price you see is the price you pay inside 25 miles. Saturday nights start at three hours.</p>
     </div>
     <div class="pk__row" id="pkRow"></div>
     <div class="pk__corp">
@@ -97,7 +98,7 @@
         <h3>Corporate and brand events</h3>
         <p>Your logo on every strip, a branded backdrop and longer runs for launches, activations and company parties. Quoted to your event.</p>
       </div>
-      <div class="pk__corp-price"><b>From $1,500</b><a class="btn btn--line-dark" href="#book" data-pick="corporate">Ask for a quote</a></div>
+      <div class="pk__corp-price"><b>From $1,500</b><a class="btn btn--white" href="#book" data-pick="corporate">Ask for a quote</a></div>
     </div>
   </div>
 </section>
@@ -106,8 +107,8 @@
 <section class="set" id="set" aria-labelledby="setH">
   <div class="wrap set__grid">
     <div class="set__copy">
-      <h2 id="setH">We style the whole spot, not just the booth</h2>
-      <p>Most photo booths show up and plug in. We bring rugs, pampas, lanterns and seating and build a little hideaway around the bus, so the corner looks as good in your photographer's shots as it does on the strips.</p>
+      <h2 id="setH">We bring the whole hideaway, not just the booth</h2>
+      <p>Most photo booths roll in and plug in. We lay out rugs, pampas, lanterns and seating and turn the spot around the bus into a little hideaway, so it looks as good in your photographer's shots as it does on the strips.</p>
       <div class="set__tabs" role="tablist" aria-label="See what each package brings">
         <button type="button" role="tab" aria-selected="true" data-set="1">Desert Daydream</button>
         <button type="button" role="tab" aria-selected="false" data-set="2">Golden Hour Hippy</button>
@@ -125,10 +126,11 @@
 
 <!-- STRIP DESIGNER -->
 <section class="studio" id="strip" aria-labelledby="stripH">
+  <svg class="vee vee--white" aria-hidden="true"><use href="#vee"/></svg>
   <div class="wrap studio__grid">
     <div class="studio__copy">
-      <h2 id="stripH">Every strip is designed for your day</h2>
-      <p>Your names, your date and a look that matches the party. Try one here and Danielle starts your real design from it.</p>
+      <h2 id="stripH">Your names, your date, your vibe</h2>
+      <p>Every strip is designed for your day. Play with a look here and Danielle starts your real design from it.</p>
       <div class="studio__ctl">
         <fieldset class="looks" id="looks">
           <legend>Pick a look</legend>
@@ -162,7 +164,7 @@
 <section class="events" id="events" aria-labelledby="evH">
   <div class="wrap">
     <div class="head">
-      <h2 id="evH">Made for weddings, quinces and everything between</h2>
+      <h2 id="evH">Weddings, quinces and every good time between</h2>
     </div>
     <div class="ev">
       <article><img src="assets/img/p-sparklers.jpg" alt="A bride and groom kissing as guests hold sparklers" loading="lazy"><div><h3>Weddings</h3><p>A keepsake guestbook, strips with your names and a vintage bus your photographer will love.</p></div></article>
@@ -178,25 +180,26 @@
   <div class="wrap shoot__grid">
     <img class="shoot__pic" src="assets/img/p-van-couple.jpg" alt="A couple sharing drinks beside a vintage camper van" loading="lazy">
     <div class="shoot__copy">
-      <h2 id="shootH">Or book the bus alone for golden hour photos</h2>
-      <p>Engagements, senior portraits, maternity, family photos and brand shoots. We park the bus wherever your photographer wants it and stay out of the frame.</p>
+      <h2 id="shootH">Just the bus, at golden hour</h2>
+      <p>Engagements, senior photos, maternity, family pictures and brand shoots. We park her wherever your photographer wants and stay out of the frame.</p>
       <ul class="ticks ticks--one">
         <li>The bus, styled and parked where you want it</li>
         <li>Boho décor and props on request</li>
         <li>Saturday and Sunday mornings or sunsets</li>
       </ul>
       <p class="shoot__price"><b>$350</b> for the first hour, no booth or prints</p>
-      <a class="btn btn--sun" href="#book" data-pick="shoot">Book a bus shoot</a>
+      <a class="btn btn--bus" href="#book" data-pick="shoot">Book a bus shoot</a>
     </div>
   </div>
 </section>
 
 <!-- MEET DANIELLE AND THE BUS -->
 <section class="meet" aria-labelledby="meetH">
+  <svg class="vee vee--sky" aria-hidden="true"><use href="#vee"/></svg>
   <div class="wrap meet__grid">
     <img class="meet__pic" src="assets/img/p-bus-front.jpg" alt="The front of a blue and white vintage Volkswagen bus" loading="lazy">
     <div class="meet__copy">
-      <h2 id="meetH">She is a 1978 Volkswagen, and she only comes out on weekends</h2>
+      <h2 id="meetH">She's a 1978 Volkswagen, and she only comes out on weekends</h2>
       <p>Happy Hippy is Danielle's business. The bus is hers, the props are picked by hand, and the person who answers your request is the person who shows up at your party.</p>
       <p>We keep it to weekends on purpose. Every booking gets our full attention, from the strip design to the last guest in line.</p>
       <p class="meet__sig">Danielle, owner and driver</p>
@@ -213,7 +216,7 @@
 <section class="addons" aria-labelledby="addH">
   <div class="wrap addons__grid">
     <div>
-      <h2 id="addH">Extras, and what the bus needs</h2>
+      <h2 id="addH">A few extras, and what the bus needs</h2>
       <p>Add any of these when you book. Most venues already have everything the bus needs.</p>
       <ul class="needs">
         <li><b>A flat, level spot</b><span>Pavement, packed dirt or short grass, about 15 by 25 feet.</span></li>
@@ -233,7 +236,7 @@
 <section class="booker" id="book" aria-labelledby="bookH">
   <div class="wrap">
     <div class="booker__head">
-      <h2 id="bookH">Book the bus in four quick steps</h2>
+      <h2 id="bookH">Hop on in four easy steps</h2>
       <p>Pick your package, your day and start time, and tell us about the venue. Danielle confirms by email, then sends your agreement to sign and a link for the 50% retainer. Your date is locked once the retainer is in.</p>
     </div>
     <form class="bk" id="bk" novalidate>
@@ -293,8 +296,8 @@
         </fieldset>
         <p class="bk__err" id="bkErr" role="alert"></p>
         <div class="bk__nav">
-          <button type="button" class="btn btn--line-dark" id="bkBack" hidden>Back</button>
-          <button type="button" class="btn btn--sun" id="bkNext">Next: day and time</button>
+          <button type="button" class="btn btn--white" id="bkBack" hidden>Back</button>
+          <button type="button" class="btn btn--bus" id="bkNext">Next: day and time</button>
         </div>
         <div class="bk__done" id="bkDone" hidden>
           <svg class="book__done-star"><use href="#star"/></svg>
@@ -322,7 +325,7 @@
 <section class="how" id="faq" aria-labelledby="faqH">
   <div class="wrap how__grid">
     <div>
-      <h2 id="faqH">Questions people ask before they book</h2>
+      <h2 id="faqH">Good questions before you hop on</h2>
       <p class="how__lede">Something not here? Put it in the notes when you book and Danielle will answer it in your confirmation.</p>
     </div>
     <div class="faq">
@@ -342,9 +345,9 @@
   <img class="dusk__img" src="assets/img/p-saguaro.jpg" alt="" loading="lazy">
   <div class="dusk__shade" aria-hidden="true"></div>
   <div class="wrap dusk__in">
-    <h2 id="duskH">Weekends book first. Check yours tonight.</h2>
+    <h2 id="duskH">There's only one bus. Save your weekend.</h2>
     <p>Pick your package and your start time. Danielle confirms and takes it from there.</p>
-    <a class="btn btn--sun" href="#book">Book the bus</a>
+    <a class="btn btn--bus" href="#book">Book the bus</a>
   </div>
 </section>
 
@@ -362,10 +365,10 @@
       <p><a href="#book">Book the bus</a><br>[phone] · [email]<br>[Instagram]</p>
     </div>
   </div>
-  <p class="foot__small wrap">Capture memories, share joy. © <span id="yr">2026</span> Happy Hippy Photo Bus</p>
+  <p class="foot__small wrap">Peace, love and photo strips. © <span id="yr">2026</span> Happy Hippy Photo Bus</p>
 </footer>
 
-<script src="assets/site.js?v=3" defer></script>
+<script src="assets/site.js?v=4" defer></script>
 <script>/* preview build: nothing on this page can call, text, email or submit */
 (function(){var t,k;function say(){if(!t){t=document.createElement('div');t.setAttribute('role','status');
 t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;padding:12px 18px;background:#111;color:#fff;font:500 14px/1.4 system-ui,sans-serif;border-radius:4px;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.35)';

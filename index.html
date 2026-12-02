@@ -15,9 +15,41 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Jost:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=481b68f03d">
+<link rel="stylesheet" href="assets/site.css?v=2896e3e3b3">
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro__stage">
+    <img class="intro__logo" src="assets/img/logo-512.png" alt="" width="240" height="240">
+    <div class="intro__road"><i></i></div>
+    <svg class="intro__bus" viewBox="0 0 330 170" aria-hidden="true">
+      <defs><clipPath id="busBody"><rect x="14" y="20" width="292" height="114" rx="32"/></clipPath></defs>
+      <g class="intro__puffs"><circle cx="2" cy="128" r="7"/><circle cx="-14" cy="122" r="10"/><circle cx="-34" cy="116" r="13"/></g>
+      <g class="intro__ride">
+        <rect x="40" y="10" width="200" height="8" rx="3" fill="#cfe3ee" stroke="#12344d" stroke-width="3"/>
+        <g clip-path="url(#busBody)">
+          <rect x="14" y="20" width="292" height="114" fill="#ffffff"/>
+          <rect x="14" y="84" width="292" height="60" fill="#2f78a8"/>
+          <rect x="14" y="78" width="292" height="7" fill="#ffffff"/>
+          <rect x="14" y="85" width="292" height="2" fill="#12344d" opacity=".35"/>
+        </g>
+        <rect x="14" y="20" width="292" height="114" rx="32" fill="none" stroke="#12344d" stroke-width="4"/>
+        <g fill="#9fd3ee" stroke="#12344d" stroke-width="3">
+          <rect x="34" y="32" width="44" height="36" rx="9"/><rect x="88" y="32" width="44" height="36" rx="9"/>
+          <rect x="142" y="32" width="44" height="36" rx="9"/><rect x="196" y="32" width="38" height="36" rx="9"/>
+          <path d="M248 32 h30 q14 0 18 18 l2 18 h-50z"/>
+        </g>
+        <path d="M240 30 v96" stroke="#12344d" stroke-width="2.5" opacity=".5"/>
+        <g transform="translate(150 106)"><g fill="#fff"><ellipse rx="5" ry="10" transform="translate(0 -10)"/><ellipse rx="5" ry="10" transform="rotate(60) translate(0 -10)"/><ellipse rx="5" ry="10" transform="rotate(120) translate(0 -10)"/><ellipse rx="5" ry="10" transform="rotate(180) translate(0 -10)"/><ellipse rx="5" ry="10" transform="rotate(240) translate(0 -10)"/><ellipse rx="5" ry="10" transform="rotate(300) translate(0 -10)"/></g><circle r="6" fill="#f2b33d"/></g>
+        <circle cx="300" cy="100" r="7" fill="#fff6c8" stroke="#12344d" stroke-width="3"/>
+        <rect x="4" y="118" width="22" height="9" rx="4" fill="#fff" stroke="#12344d" stroke-width="3"/>
+        <rect x="296" y="118" width="26" height="9" rx="4" fill="#fff" stroke="#12344d" stroke-width="3"/>
+      </g>
+      <g class="intro__wheel" style="transform-origin:78px 136px"><circle cx="78" cy="136" r="23" fill="#1b2228"/><circle cx="78" cy="136" r="12" fill="#fff"/><path d="M78 124 v24 M66 136 h24" stroke="#9fb6c4" stroke-width="3"/></g>
+      <g class="intro__wheel" style="transform-origin:246px 136px"><circle cx="246" cy="136" r="23" fill="#1b2228"/><circle cx="246" cy="136" r="12" fill="#fff"/><path d="M246 124 v24 M234 136 h24" stroke="#9fb6c4" stroke-width="3"/></g>
+    </svg>
+  </div>
+</div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -75,24 +107,30 @@
       <p>Nothing to explain and nothing for you to manage. Danielle parks the bus, sets the scene and keeps the line moving. Your guests just show up and get a little silly.</p>
     </div>
     <ol class="steps4">
-      <li><figure><img src="assets/img/p-booth-family.jpg" alt="A family squeezed together laughing in a photo booth" loading="lazy"><figcaption>the gang's all here</figcaption></figure><span class="n">1</span><h3>Pile in</h3><p>Round up your people, climb aboard the bus and get cozy.</p></li>
-      <li><figure><img src="assets/img/p-pose.jpg" alt="A man holding a paper mustache prop in front of a gold tinsel backdrop" loading="lazy"><figcaption>stache on</figcaption></figure><span class="n">2</span><h3>Strike a pose</h3><p>Flower crowns, round sunglasses, signs and boas, picked for your party.</p></li>
-      <li><figure><img src="assets/img/p-props-sign.jpg" alt="A photo booth sign with props in a bucket" loading="lazy"><figcaption>keepers</figcaption></figure><span class="n">3</span><h3>Prints in your hand</h3><p>Strips print right there with your names and date on every one.</p></li>
-      <li><figure><img src="assets/img/p-dance.jpg" alt="Guests dancing at an outdoor wedding reception under string lights" loading="lazy"><figcaption>and they're off</figcaption></figure><span class="n">4</span><h3>Back to the dance floor</h3><p>Every shot lands in a digital gallery you can share the next morning.</p></li>
+      <li class="trim"><figure><img src="assets/img/p-booth-family.jpg" alt="A family squeezed together laughing in a photo booth" loading="lazy"><figcaption>the gang's all here</figcaption></figure><div class="steps4__txt"><span class="n">1</span><h3>Pile in</h3><p>Round up your favorite people and climb aboard. There's always room for one more.</p></div></li>
+      <li class="trim"><figure><img src="assets/img/p-pose.jpg" alt="A man holding a paper mustache prop in front of a gold tinsel backdrop" loading="lazy"><figcaption>stache on</figcaption></figure><div class="steps4__txt"><span class="n">2</span><h3>Strike a pose</h3><p>Flower crowns, groovy shades and silly signs. Danielle picks the props to match your party.</p></div></li>
+      <li class="trim"><figure><img src="assets/img/p-props-sign.jpg" alt="A photo booth sign with props in a bucket" loading="lazy"><figcaption>keepers</figcaption></figure><div class="steps4__txt"><span class="n">3</span><h3>Prints in your hand</h3><p>Your strip prints in seconds with your names and date right on it. Instant keepsake.</p></div></li>
+      <li class="trim"><figure><img src="assets/img/p-dance.jpg" alt="Guests dancing at an outdoor wedding reception under string lights" loading="lazy"><figcaption>and they're off</figcaption></figure><div class="steps4__txt"><span class="n">4</span><h3>Back to the dance floor</h3><p>Every shot lands in a digital gallery, ready to share the next morning.</p></div></li>
     </ol>
     <div class="incl">
-      <h3>Every ride comes with</h3>
-      <ul class="ticks">
-        <li>The 1978 VW photo bus</li><li>Unlimited photo sessions</li><li>Printed photo strips</li>
-        <li>A strip designed for your event</li><li>Themed props</li><li>A digital gallery</li>
-        <li>An on-site attendant</li><li>Setup and breakdown</li><li>Travel within 25 miles</li>
+      <div class="incl__head"><h3>Every ride comes with</h3><p>No matter which package you pick.</p></div>
+      <ul class="incl__list">
+        <li><b>The 1978 VW bus</b><span>The star of the show</span></li>
+        <li><b>Unlimited sessions</b><span>No counting, no limits</span></li>
+        <li><b>Printed photo strips</b><span>One for every pose</span></li>
+        <li><b>Your own strip design</b><span>Names, date and your colors</span></li>
+        <li><b>Themed props</b><span>Picked for your party</span></li>
+        <li><b>A digital gallery</b><span>Every shot, ready to share</span></li>
+        <li><b>An attendant all night</b><span>Danielle runs the whole show</span></li>
+        <li><b>Setup and breakdown</b><span>We arrive early and leave it tidy</span></li>
+        <li><b>Travel within 25 miles</b><span>No surprise fees</span></li>
       </ul>
     </div>
   </div>
 </section>
 
 <!-- PACKAGES -->
-<section class="pk" id="packages" aria-labelledby="pkH">
+<section class="belt pk" id="packages" aria-labelledby="pkH">
   <div class="wrap">
     <div class="head">
       <h2 id="pkH">Three ways to ride, priced right here</h2>
@@ -122,7 +160,7 @@
       </div>
       <ul class="ticks ticks--one" id="setList"></ul>
     </div>
-    <div class="set__stage" id="setStage">
+    <div class="set__stage trim" id="setStage">
       <img class="is-on" data-set="1" src="assets/img/p-props-table.jpg" alt="A prop table with a camera, signs and decorations set up outdoors" loading="lazy">
       <img data-set="2" src="assets/img/p-pampas.jpg" alt="Pampas grass and dried flower arrangements set up outdoors" loading="lazy">
       <img data-set="3" src="assets/img/p-van-lounge.jpg" alt="A bamboo sofa, lanterns and rugs set up beside a vintage van" loading="lazy">
@@ -132,7 +170,7 @@
 
 <!-- STRIP DESIGNER -->
 <section class="studio" id="strip" aria-labelledby="stripH">
-  <svg class="vee vee--white" aria-hidden="true"><use href="#vee"/></svg>
+  <svg class="vee" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1440 V18 C1010 18 820 30 720 92 C620 30 430 18 0 18 Z" fill="#ffffff"/><path class="vee__trim" d="M0 30 C430 30 620 42 720 104 C820 42 1010 30 1440 30" fill="none"/></svg>
   <div class="wrap studio__grid">
     <div class="studio__copy">
       <h2 id="stripH">Your names, your date, your vibe</h2>
@@ -167,16 +205,16 @@
 </section>
 
 <!-- EVENTS -->
-<section class="events" id="events" aria-labelledby="evH">
+<section class="belt events" id="events" aria-labelledby="evH">
   <div class="wrap">
     <div class="head">
       <h2 id="evH">Weddings, quinces and every good time between</h2>
     </div>
     <div class="ev">
-      <article><img src="assets/img/p-sparklers.jpg" alt="A bride and groom kissing as guests hold sparklers" loading="lazy"><div><h3>Weddings</h3><p>A keepsake guestbook, strips with your names and a vintage bus your photographer will love.</p></div></article>
-      <article><img src="assets/img/p-quince.jpg" alt="A quinceañera in a pink gown with friends" loading="lazy"><div><h3>Quinceañeras and Sweet 16s</h3><p>Court photos, family photos and a strip designed in her colors.</p></div></article>
-      <article><img src="assets/img/p-birthday.jpg" alt="Friends celebrating a birthday with gold balloons" loading="lazy"><div><h3>Birthdays and graduations</h3><p>A party favor that everybody actually keeps.</p></div></article>
-      <article><img src="assets/img/p-corporate.jpg" alt="A crowd celebrating at an outdoor evening event" loading="lazy"><div><h3>Corporate and brand nights</h3><p>Your logo on every strip and a line of people who want to be there.</p></div></article>
+      <article class="trim"><figure><img src="assets/img/p-sparklers.jpg" alt="A bride and groom kissing as guests hold sparklers" loading="lazy"></figure><div><h3>Weddings</h3><p>Your guests get a keepsake, you get a guestbook full of strips, and your photographer gets a vintage bus to play with.</p></div></article>
+      <article class="trim"><figure><img src="assets/img/p-quince.jpg" alt="A quinceañera in a pink gown with friends" loading="lazy"></figure><div><h3>Quinceañeras and Sweet 16s</h3><p>Court photos, family photos and a strip in her colors. The line starts the minute the music does.</p></div></article>
+      <article class="trim"><figure><img src="assets/img/p-birthday.jpg" alt="Friends celebrating a birthday with gold balloons" loading="lazy"></figure><div><h3>Birthdays and graduations</h3><p>The party favor everybody actually keeps. Expect to see it on a lot of fridges.</p></div></article>
+      <article class="trim"><figure><img src="assets/img/p-corporate.jpg" alt="A crowd celebrating at an outdoor evening event" loading="lazy"></figure><div><h3>Corporate and brand nights</h3><p>Your logo on every strip, and a line of people who are glad to be there.</p></div></article>
     </div>
   </div>
 </section>
@@ -201,7 +239,7 @@
 
 <!-- MEET DANIELLE AND THE BUS -->
 <section class="meet" aria-labelledby="meetH">
-  <svg class="vee vee--sky" aria-hidden="true"><use href="#vee"/></svg>
+  <svg class="vee" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1440 V18 C1010 18 820 30 720 92 C620 30 430 18 0 18 Z" fill="#e2f0f8"/><path class="vee__trim" d="M0 30 C430 30 620 42 720 104 C820 42 1010 30 1440 30" fill="none"/></svg>
   <div class="wrap meet__grid">
     <img class="meet__pic" src="assets/img/p-bus-front.jpg" alt="The front of a blue and white vintage Volkswagen bus" loading="lazy">
     <div class="meet__copy">
@@ -239,7 +277,7 @@
 </section>
 
 <!-- BOOKER: package, day and time, event and venue, contact. Sends a request to Danielle, who confirms by email. -->
-<section class="booker" id="book" aria-labelledby="bookH">
+<section class="belt booker" id="book" aria-labelledby="bookH">
   <div class="wrap">
     <div class="booker__head">
       <h2 id="bookH">Hop on in four easy steps</h2>
@@ -374,7 +412,7 @@
   <p class="foot__small wrap">Peace, love and photo strips. © <span id="yr">2026</span> Happy Hippy Photo Bus</p>
 </footer>
 
-<script src="assets/site.js?v=d871562183" defer></script>
+<script src="assets/site.js?v=af46650eac" defer></script>
 <script>/* preview build: nothing on this page can call, text, email or submit */
 (function(){var t,k;function say(){if(!t){t=document.createElement('div');t.setAttribute('role','status');
 t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;padding:12px 18px;background:#111;color:#fff;font:500 14px/1.4 system-ui,sans-serif;border-radius:4px;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.35)';

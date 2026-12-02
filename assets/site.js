@@ -6,18 +6,37 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const money = n => '$' + Math.round(n).toLocaleString('en-US');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- intro: logo, then the bus drives across, then the page. Once per visit. ----------
+  // ?intro replays it, ?nointro skips it (screenshots).
+  (() => {
+    const intro = document.getElementById('intro'); if (!intro) return;
+    let seen = false; try { seen = sessionStorage.getItem('hh-intro') === '1'; } catch (e) {}
+    const q = location.search;
+    if (reduce || q.includes('nointro') || (seen && !q.includes('intro'))) { intro.remove(); return; }
+    document.body.classList.add('intro-on');
+    let done = false;
+    const end = () => {
+      if (done) return; done = true;
+      intro.classList.add('is-done'); document.body.classList.remove('intro-on');
+      try { sessionStorage.setItem('hh-intro', '1'); } catch (e) {}
+      setTimeout(() => intro.remove(), 700);
+    };
+    const t = setTimeout(end, 3100);
+    intro.addEventListener('click', () => { clearTimeout(t); end(); });
+  })();
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   // ---------- data ----------
   const PACKAGES = [
     { id: 'daydream', cls: 'day', img: 'p-picnic', alt: 'Friends celebrating at an outdoor daytime party', name: 'Desert Daydream', hours: 2, price: 795,
-      tag: 'Fridays, Sundays and Saturday daytime parties.',
+      tag: 'Sweet and simple. Made for birthdays, grad parties and Saturday afternoons.',
       items: ['Everything every package includes', '2 hours of unlimited sessions', 'Themed props', 'A strip designed for your party'] },
     { id: 'golden', cls: 'gold', img: 'p-vw-sunset-wedding', alt: 'A bride and groom beside a vintage VW bus at sunset', name: 'Golden Hour Hippy', hours: 3, price: 1095, flag: 'Our flagship',
-      tag: 'Weddings, quinces and every Saturday night.',
+      tag: 'Our favorite. Three hours and the full boho setup for weddings, quinces and Saturday nights.',
       items: ['Everything in Desert Daydream', 'A third hour', 'Boho outdoor set around the bus', 'Premium props'] },
     { id: 'moon', cls: 'moon', img: 'p-sparkler-kiss', alt: 'A couple kissing under sparklers at night', name: 'Full Moon Magic', hours: 4, price: 1495, guestbook: true,
-      tag: 'Big weddings and all-night celebrations.',
+      tag: 'The whole shebang. Four hours, a lounge and string lights for parties that go late.',
       items: ['Everything in Golden Hour Hippy', 'A fourth hour', 'Boho lounge with rugs and seating', 'Keepsake guestbook of every strip'] },
   ];
   // extra booker-only choices
@@ -69,7 +88,7 @@
 
   // ---------- packages + add-ons ----------
   $('#pkRow').innerHTML = PACKAGES.map(p => `
-    <article class="card card--${p.cls} rv">
+    <article class="card card--${p.cls} trim rv">
       <div class="card__pic"><img src="assets/img/${p.img}.jpg" alt="${p.alt}" loading="lazy">${p.flag ? `<span class="card__flag">${p.flag}</span>` : ''}</div>
       <div class="card__body">
         <h3 class="card__name">${p.name}</h3>
