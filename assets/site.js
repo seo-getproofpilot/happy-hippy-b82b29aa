@@ -13,16 +13,17 @@
     const intro = document.getElementById('intro'); if (!intro) return;
     let seen = false; try { seen = sessionStorage.getItem('hh-intro') === '1'; } catch (e) {}
     const q = location.search;
-    if (reduce || q.includes('nointro') || (seen && !q.includes('intro'))) { intro.remove(); return; }
+    const ready = () => { document.body.classList.add('ready'); if (!reduce) { document.body.classList.add('flash'); setTimeout(() => document.body.classList.remove('flash'), 1000); } };
+    if (reduce || q.includes('nointro') || (seen && !q.includes('intro'))) { intro.remove(); setTimeout(ready, 150); return; }
     document.body.classList.add('intro-on');
     let done = false;
     const end = () => {
       if (done) return; done = true;
-      intro.classList.add('is-done'); document.body.classList.remove('intro-on');
+      intro.classList.add('is-done'); document.body.classList.remove('intro-on'); ready();
       try { sessionStorage.setItem('hh-intro', '1'); } catch (e) {}
       setTimeout(() => intro.remove(), 700);
     };
-    const t = setTimeout(end, 3100);
+    const t = setTimeout(end, 5100);
     intro.addEventListener('click', () => { clearTimeout(t); end(); });
   })();
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -339,6 +340,13 @@
     hPkg.value = S.pkg; heroSum(); renderBooker(); go(S.date ? 2 : 1);
   });
   renderBooker();
+  const qp = new URLSearchParams(location.search).get('pkg');
+  if (qp && ALL.find(p => p.id === qp)) {
+    S.pkg = qp; hPkg.value = qp; heroSum();
+    if (qp === 'corporate') $('#kEvent').value = 'Corporate or brand event';
+    if (qp === 'shoot') $('#kEvent').value = 'Photo shoot';
+    renderBooker();
+  }
 
   // ---------- reveal on scroll ----------
   $$('.head, .incl, .studio__copy, .pk__corp, .set__copy, .addons__grid > *, .ev article, .shoot__copy, .meet__copy, .booker__head, .how__grid > *').forEach(el => el.classList.add('rv'));
@@ -377,6 +385,29 @@
   setTabs.forEach(b => b.addEventListener('click', () => { setTour = false; setLevel(Number(b.dataset.set)); }));
   setLevel(1);
   once(stage, () => { if (!reduce) [2, 3, 1].forEach((n, i) => setTimeout(() => setTour && setLevel(n), 2600 * (i + 1))); });
+
+  $$('.belt').forEach(b => {
+    const i = document.createElement('i'); i.className = 'belt__bus'; i.setAttribute('aria-hidden', 'true'); b.appendChild(i);
+    once(b, () => b.classList.add('is-go'), .05);
+  });
+
+  // ---------- strip designer: 3, 2, 1, flash, and a fresh strip prints ----------
+  const snap = $('#sSnap');
+  if (snap) snap.addEventListener('click', () => {
+    touring = false;
+    const stageEl = $('.studio__stage');
+    let c = stageEl.querySelector('.bigstrip__count');
+    if (!c) { c = document.createElement('div'); c.className = 'bigstrip__count'; stageEl.appendChild(c); }
+    snap.disabled = true;
+    const n = reduce ? [] : ['3', '2', '1'];
+    n.forEach((x, i) => setTimeout(() => { c.innerHTML = '<span>' + x + '</span>'; }, i * 800));
+    setTimeout(() => {
+      c.innerHTML = '';
+      stageEl.classList.add('is-flash');
+      strip.classList.remove('is-print'); void strip.offsetWidth; strip.classList.add('is-print');
+      setTimeout(() => { stageEl.classList.remove('is-flash'); snap.disabled = false; }, 900);
+    }, n.length * 800);
+  });
 
   $('#yr').textContent = new Date().getFullYear();
 })();

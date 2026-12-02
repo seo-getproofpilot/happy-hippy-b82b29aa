@@ -584,3 +584,104 @@ body.intro-on .hero__img,body.intro-on .hero__logo,body.intro-on .hero__kick,bod
 }
 @media (prefers-reduced-motion:reduce){.intro{display:none}}
 @media (max-width:560px){.steps4{grid-template-columns:1fr}.steps4 li.trim img{aspect-ratio:4/3}}
+
+/* =================== v6: bigger slower intro, booth flash, bus buttons, little rides =================== */
+.intro__logo{width:min(220px,46vw);margin-top:-230px}
+.intro__road,.intro__bus{top:calc(50% + 200px)}
+.intro__bus{width:min(560px,90vw);left:-640px;animation:drive2 4.4s .6s both}
+@keyframes drive2{
+  0%{left:-640px;animation-timing-function:cubic-bezier(.25,.1,.35,1)}
+  44%{left:calc(50% - min(290px,46vw));animation-timing-function:linear}
+  62%{left:calc(50% - min(262px,42vw));animation-timing-function:cubic-bezier(.55,0,.75,.4)}
+  100%{left:calc(100% + 60px)}}
+.intro__ride{animation-duration:.42s}
+.intro__wheel{animation-duration:.7s}
+@media (max-width:560px){.intro__logo{margin-top:-180px}.intro__road,.intro__bus{top:calc(50% + 140px)}}
+
+/* the photo booth flash when the page appears */
+.hero::after{content:"";position:absolute;inset:0;z-index:4;background:#fff;opacity:0;pointer-events:none}
+body.flash .hero::after{animation:flash .9s ease-out}
+@keyframes flash{0%{opacity:0}8%{opacity:.92}100%{opacity:0}}
+.hero h1 em{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 Q 12 2 22 8 T 42 8 T 62 8 T 82 8 T 102 8 T 118 8' fill='none' stroke='%239fd3ee' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") left bottom/0% 12px no-repeat;padding-bottom:6px;transition:background-size 1.1s var(--ease) .2s}
+body.ready .hero h1 em{background-size:100% 12px}
+
+/* primary buttons carry a tiny bus that rolls forward on hover */
+.btn--bus::after{content:"";width:28px;height:15px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 30'%3E%3Crect x='2' y='2' width='50' height='22' rx='7' fill='%23fff'/%3E%3Crect x='2' y='14' width='50' height='10' rx='3' fill='%239fd3ee'/%3E%3Cg fill='%232f78a8'%3E%3Crect x='7' y='6' width='8' height='6' rx='1.5'/%3E%3Crect x='18' y='6' width='8' height='6' rx='1.5'/%3E%3Crect x='29' y='6' width='8' height='6' rx='1.5'/%3E%3Crect x='40' y='6' width='8' height='6' rx='1.5'/%3E%3C/g%3E%3Ccircle cx='14' cy='25' r='4.5' fill='%2312344d' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='42' cy='25' r='4.5' fill='%2312344d' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .5s var(--ease)}
+.btn--bus:hover::after{animation:busHop .6s ease-in-out infinite alternate}
+@keyframes busHop{from{transform:translateX(0) translateY(0)}to{transform:translateX(5px) translateY(-2px)}}
+.nav__cta::after{width:24px;height:13px}
+/* secondary buttons: a daisy that spins open on hover */
+.btn--white::after,.btn--navy::after,#sUse::after{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg fill='%23fff' stroke='%232f78a8' stroke-width='6'%3E%3Cellipse rx='12' ry='24' transform='translate(0 -24)'/%3E%3Cellipse rx='12' ry='24' transform='rotate(60) translate(0 -24)'/%3E%3Cellipse rx='12' ry='24' transform='rotate(120) translate(0 -24)'/%3E%3Cellipse rx='12' ry='24' transform='rotate(180) translate(0 -24)'/%3E%3Cellipse rx='12' ry='24' transform='rotate(240) translate(0 -24)'/%3E%3Cellipse rx='12' ry='24' transform='rotate(300) translate(0 -24)'/%3E%3C/g%3E%3Ccircle r='14' fill='%23f2b33d' stroke='%232f78a8' stroke-width='6'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .6s var(--ease)}
+.btn--white:hover::after,.btn--navy:hover::after,#sUse:hover::after{transform:rotate(180deg) scale(1.25)}
+
+/* a little bus drives along each beltline stripe when it scrolls into view */
+.belt__bus{position:absolute;z-index:3;top:-6px;left:-70px;width:48px;height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 30'%3E%3Crect x='2' y='2' width='50' height='22' rx='7' fill='%23fff' stroke='%2312344d' stroke-width='2'/%3E%3Crect x='3' y='14' width='48' height='9' fill='%232f78a8'/%3E%3Cg fill='%239fd3ee' stroke='%2312344d' stroke-width='1.2'%3E%3Crect x='7' y='6' width='8' height='6' rx='1.5'/%3E%3Crect x='18' y='6' width='8' height='6' rx='1.5'/%3E%3Crect x='29' y='6' width='8' height='6' rx='1.5'/%3E%3Crect x='40' y='6' width='9' height='6' rx='1.5'/%3E%3C/g%3E%3Ccircle cx='14' cy='25' r='4.5' fill='%2312344d'/%3E%3Ccircle cx='42' cy='25' r='4.5' fill='%2312344d'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+.belt.is-go .belt__bus{animation:beltDrive 7s cubic-bezier(.4,0,.6,1) forwards}
+@keyframes beltDrive{from{left:-70px}to{left:calc(100% + 20px)}}
+
+/* framed cards lift and tilt a touch, like picking up a print */
+.steps4 li.trim,.ev article.trim,.card.trim{transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.steps4 li.trim:hover,.ev article.trim:hover{transform:translateY(-6px) rotate(-.8deg)}
+.card.trim:hover{transform:translateY(-6px)}
+.ticks li:hover::before,.incl__list li:hover::before{animation:daisySpin 1.2s var(--ease)}
+@keyframes daisySpin{to{transform:rotate(360deg)}}
+
+/* strip designer: snap a test strip with a 3-2-1 countdown and a flash */
+.studio__stage{position:relative}
+.bigstrip__count{position:absolute;inset:0;z-index:3;display:grid;place-items:center;pointer-events:none;font-family:var(--head);font-size:120px;color:#fff;text-shadow:0 8px 30px rgba(0,0,0,.4)}
+.bigstrip__count span{animation:countPop .8s var(--ease) both}
+@keyframes countPop{from{opacity:0;transform:scale(1.8)}30%{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.8)}}
+.studio__stage.is-flash::after{content:"";position:fixed;inset:0;z-index:150;background:#fff;animation:flash .8s ease-out forwards;pointer-events:none}
+.bigstrip.is-print{animation:printOut 1.1s var(--ease)}
+@keyframes printOut{from{transform:rotate(-3deg) translateY(-40px);clip-path:inset(0 0 100% 0)}to{transform:rotate(-3deg);clip-path:inset(0 0 0 0)}}
+.snap{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.belt__bus{display:none}}
+.intro__logo{width:min(220px,46vw,26vh);margin-top:-56vh;margin-top:-56svh}
+.intro__road,.intro__bus{top:calc(50% + 24vh)}
+.intro__bus{width:min(560px,90vw,70vh)}
+@media (max-width:560px){.intro__logo{margin-top:-46vh}.intro__road,.intro__bus{top:calc(50% + 20vh)}}
+.intro__logo{position:absolute;margin:0;--lw:min(220px,46vw,26vh);width:var(--lw);top:calc(50% - 26vh - var(--lw) / 2);left:calc(50% - var(--lw) / 2)}
+@media (max-width:560px){.intro__logo{margin:0;top:calc(50% - 22vh - var(--lw) / 2)}}
+
+/* =================== service and city pages =================== */
+.hero--svc{min-height:min(84svh,800px)}
+.hero--svc .hero__in{padding:150px 0 110px}
+.hero--svc h1{font-size:clamp(40px,3.8vw + 10px,72px);max-width:15ch}
+.feat3{padding:calc(var(--sy) * .8) 0 calc(var(--sy) * .6);background:#fff}
+.feat3__row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.feat3__row li{position:relative;padding:34px 26px 28px;transition:transform .45s var(--ease)}
+.feat3__row li:hover{transform:translateY(-6px) rotate(-.6deg)}
+.feat__daisy{position:absolute;top:-22px;left:22px;width:46px;height:46px;color:var(--bus);filter:drop-shadow(0 6px 10px rgba(18,52,77,.25));animation:daisySpin 12s linear infinite}
+.feat3__row h3{font-family:var(--head);font-weight:400;font-size:24px;color:var(--deep)}
+.feat3__row p{margin-top:10px;font-size:16.5px;line-height:1.55;color:#2c4a60}
+.svsplit{padding:var(--sy) 0;background:#fff}
+.svsplit__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);align-items:center}
+.svsplit__pic{width:100%;aspect-ratio:4/3.2;object-fit:cover;border-radius:4px;padding:12px 12px 52px;background:#fff;box-shadow:0 30px 60px -30px rgba(10,26,40,.55);transform:rotate(-1.5deg)}
+.svsplit__copy>p{margin-top:16px;max-width:32em;font-size:clamp(17px,.4vw + 14px,19px);color:var(--muted)}
+.pk--svc .head p a{color:var(--bus);font-weight:600}
+.pk__row--svc{grid-template-columns:repeat(2,minmax(0,420px));justify-content:start}
+.pk__row--svc:has(> :only-child){grid-template-columns:minmax(0,460px)}
+.gal{padding:calc(var(--sy) + 50px) 0 var(--sy);background:linear-gradient(180deg,var(--bus),var(--deep));color:#fff;overflow:hidden}
+.gal h2{color:#fff}
+.gal__note{margin-top:8px;font-family:var(--hand);font-size:24px;color:#cfe8f5}
+.gal__row{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:40px}
+.gal__print{margin:0;padding:12px 12px 48px;background:#fff;border-radius:4px;box-shadow:0 30px 50px -26px rgba(0,0,0,.6);transition:transform .5s var(--ease)}
+.gal__print:nth-child(1){transform:rotate(-2.5deg)}.gal__print:nth-child(2){transform:rotate(1.5deg) translateY(16px)}.gal__print:nth-child(3){transform:rotate(-1deg)}
+.gal__print:hover{transform:rotate(0) translateY(-8px) scale(1.02)}
+.gal__print img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:2px}
+.more{padding:var(--sy) 0;background:var(--sand)}
+.more__row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;margin-top:36px}
+.more__link{display:block;padding:8px;text-decoration:none;transition:transform .4s var(--ease)}
+.more__link:hover{transform:translateY(-5px) rotate(-.8deg)}
+.more__link img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.more__link span{display:flex;justify-content:space-between;align-items:center;padding:12px 8px 6px;font-family:var(--head);font-size:21px;color:var(--deep)}
+.more__link span::after{content:"\2192";font-family:var(--body);color:var(--bus);transition:transform .3s var(--ease)}
+.more__link:hover span::after{transform:translateX(5px)}
+.foot__grid--4{grid-template-columns:auto 1.2fr 1fr 1fr 1fr}
+.ev__more{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-weight:600;font-size:15px;color:var(--bus);text-decoration:none}
+.ev__more::after{content:"\2192";transition:transform .3s var(--ease)}
+.ev article:hover .ev__more::after{transform:translateX(5px)}
+@media (max-width:1100px){.foot__grid--4{grid-template-columns:1fr 1fr 1fr}.foot__grid--4 img{grid-column:1 / -1}}
+@media (max-width:900px){.feat3__row,.gal__row{grid-template-columns:1fr}.svsplit__grid{grid-template-columns:1fr}.pk__row--svc{grid-template-columns:1fr}.gal__print{max-width:420px}.feat3__row{gap:40px}}
+@media (max-width:560px){.foot__grid--4{grid-template-columns:1fr}.hero--svc .hero__in{padding:120px 0 90px}}
+.belt{overflow-x:clip}

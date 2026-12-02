@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Jost:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=2896e3e3b3">
+<link rel="stylesheet" href="assets/site.css?v=6cc4893535">
 </head>
 <body>
 <div class="intro" id="intro" aria-hidden="true">
@@ -61,11 +61,12 @@
 <header class="nav" id="top">
   <a class="nav__brand" href="#top" aria-label="Happy Hippy Photo Bus home"><img src="assets/img/logo-512.png" alt="Happy Hippy Photo Bus" width="60" height="60"></a>
   <nav class="nav__links" aria-label="Main">
-    <a href="#night">How it works</a>
+    <a href="weddings/">Weddings</a>
+    <a href="quinceaneras/">Quinces</a>
+    <a href="birthdays-graduations/">Parties</a>
+    <a href="corporate-events/">Corporate</a>
+    <a href="bus-photo-shoots/">Bus shoots</a>
     <a href="#packages">Packages</a>
-    <a href="#set">The setup</a>
-    <a href="#events">Events</a>
-    <a href="#faq">FAQ</a>
   </nav>
   <a class="btn btn--bus nav__cta" href="#book">Book the bus</a>
 </header>
@@ -185,7 +186,7 @@
         </fieldset>
         <label class="fld"><span>Names or headline</span><input id="sName" maxlength="26" value="Sam &amp; Jess"></label>
         <label class="fld"><span>Date or occasion</span><input id="sLine" maxlength="28" value="Oct 17, 2026 · Scottsdale"></label>
-        <a class="btn btn--navy" href="#book" id="sUse">Use this design when I book</a>
+        <div class="snap"><button type="button" class="btn btn--bus" id="sSnap">Snap a test strip</button><a class="btn btn--navy" href="#book" id="sUse">Use this design when I book</a></div>
       </div>
     </div>
     <div class="studio__stage">
@@ -211,10 +212,10 @@
       <h2 id="evH">Weddings, quinces and every good time between</h2>
     </div>
     <div class="ev">
-      <article class="trim"><figure><img src="assets/img/p-sparklers.jpg" alt="A bride and groom kissing as guests hold sparklers" loading="lazy"></figure><div><h3>Weddings</h3><p>Your guests get a keepsake, you get a guestbook full of strips, and your photographer gets a vintage bus to play with.</p></div></article>
-      <article class="trim"><figure><img src="assets/img/p-quince.jpg" alt="A quinceañera in a pink gown with friends" loading="lazy"></figure><div><h3>Quinceañeras and Sweet 16s</h3><p>Court photos, family photos and a strip in her colors. The line starts the minute the music does.</p></div></article>
-      <article class="trim"><figure><img src="assets/img/p-birthday.jpg" alt="Friends celebrating a birthday with gold balloons" loading="lazy"></figure><div><h3>Birthdays and graduations</h3><p>The party favor everybody actually keeps. Expect to see it on a lot of fridges.</p></div></article>
-      <article class="trim"><figure><img src="assets/img/p-corporate.jpg" alt="A crowd celebrating at an outdoor evening event" loading="lazy"></figure><div><h3>Corporate and brand nights</h3><p>Your logo on every strip, and a line of people who are glad to be there.</p></div></article>
+      <article class="trim"><figure><img src="assets/img/p-sparklers.jpg" alt="A bride and groom kissing as guests hold sparklers" loading="lazy"></figure><div><h3>Weddings</h3><p>Your guests get a keepsake, you get a guestbook full of strips, and your photographer gets a vintage bus to play with.</p><a class="ev__more" href="weddings/">See the wedding details</a></div></article>
+      <article class="trim"><figure><img src="assets/img/p-quince.jpg" alt="A quinceañera in a pink gown with friends" loading="lazy"></figure><div><h3>Quinceañeras and Sweet 16s</h3><p>Court photos, family photos and a strip in her colors. The line starts the minute the music does.</p><a class="ev__more" href="quinceaneras/">See the quince details</a></div></article>
+      <article class="trim"><figure><img src="assets/img/p-birthday.jpg" alt="Friends celebrating a birthday with gold balloons" loading="lazy"></figure><div><h3>Birthdays and graduations</h3><p>The party favor everybody actually keeps. Expect to see it on a lot of fridges.</p><a class="ev__more" href="birthdays-graduations/">See the party details</a></div></article>
+      <article class="trim"><figure><img src="assets/img/p-corporate.jpg" alt="A crowd celebrating at an outdoor evening event" loading="lazy"></figure><div><h3>Corporate and brand nights</h3><p>Your logo on every strip, and a line of people who are glad to be there.</p><a class="ev__more" href="corporate-events/">See the corporate details</a></div></article>
     </div>
   </div>
 </section>
@@ -233,6 +234,7 @@
       </ul>
       <p class="shoot__price"><b>$350</b> for the first hour, no booth or prints</p>
       <a class="btn btn--bus" href="#book" data-pick="shoot">Book a bus shoot</a>
+      <a class="btn btn--white" href="bus-photo-shoots/">More about bus shoots</a>
     </div>
   </div>
 </section>
@@ -398,21 +400,17 @@
 </main>
 
 <footer class="foot">
-  <div class="wrap foot__grid">
+  <div class="wrap foot__grid foot__grid--4">
     <img src="assets/img/logo-512.png" alt="Happy Hippy Photo Bus" width="110" height="110">
-    <div>
-      <b>Happy Hippy Photo Bus</b>
-      <p>Vintage VW photo booth bus serving Phoenix and the Valley.<br>Booking Fridays, Saturdays and Sundays.</p>
-    </div>
-    <div>
-      <b>Get in touch</b>
-      <p><a href="#book">Book the bus</a><br>[phone] · [email]<br>[Instagram]</p>
-    </div>
+    <div><b>Happy Hippy Photo Bus</b><p>A blue and white 1978 VW photo booth bus.<br>Booking Fridays, Saturdays and Sundays.</p></div>
+    <div><b>Events</b><p><a href="weddings/">Weddings</a><br><a href="quinceaneras/">Quinces</a><br><a href="birthdays-graduations/">Parties</a><br><a href="corporate-events/">Corporate</a><br><a href="bus-photo-shoots/">Bus shoots</a><br></p></div>
+    <div><b>Where we roll</b><p>Phoenix and the Valley.<br>[City pages coming once the service area is confirmed]</p></div>
+    <div><b>Get in touch</b><p><a href="#book">Book the bus</a><br>[phone] · [email]<br>[Instagram]</p></div>
   </div>
   <p class="foot__small wrap">Peace, love and photo strips. © <span id="yr">2026</span> Happy Hippy Photo Bus</p>
 </footer>
 
-<script src="assets/site.js?v=af46650eac" defer></script>
+<script src="assets/site.js?v=f60ddd635f" defer></script>
 <script>/* preview build: nothing on this page can call, text, email or submit */
 (function(){var t,k;function say(){if(!t){t=document.createElement('div');t.setAttribute('role','status');
 t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;padding:12px 18px;background:#111;color:#fff;font:500 14px/1.4 system-ui,sans-serif;border-radius:4px;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.35)';
